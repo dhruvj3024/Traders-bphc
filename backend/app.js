@@ -37,14 +37,21 @@ app.post("/contact", (req, res) => {
   if (!name || !email || !message) {
     return res.status(400).json({ error: "All fields are required." });
   }
-  fs.readFile(path.join(__dirname, "contacts.json"), "utf8", (err, data) => {
+  const contactsPath = path.join(__dirname, "contacts.json");
+  fs.readFile(contactsPath, "utf8", (err, data) => {
     let contacts = [];
     if (!err && data) contacts = JSON.parse(data);
     contacts.push({ name, email, message, time: Date.now() });
-    fs.writeFile(path.join(__dirname, "backend", "contacts.json"), JSON.stringify(contacts, null, 2), () => {});
-    res.json({ status: "Contact saved." });
+    fs.writeFile(contactsPath, JSON.stringify(contacts, null, 2), (err) => {
+      if (err) {
+        console.error("Error writing contacts.json:", err);
+        return res.status(500).json({ error: "Failed to save contact." });
+      }
+      res.json({ status: "Contact saved." });
+    });
   });
 });
+
 
 // Basic Authentication middleware for protected routes
 function basicAuth(req, res, next) {
