@@ -1,0 +1,27 @@
+{
+  "name": "traders-club-backend",
+  "version": "1.0.0",
+  "description": "Backend for Traders @BPHC club website (Node.js + Express)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "express",
+    "club",
+    "api",
+    "traders"
+  ],
+  "author": "Dhruv Jain",
+  "license": "MIT",
+  "dependencies": {
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "express-validator": "^7.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}
