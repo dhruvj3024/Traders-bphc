@@ -10,7 +10,7 @@ app.use(express.json());
 // Serve frontend static files (HTML, CSS, JS, assets)
 app.use(express.static(path.join(__dirname,"..","frontend")));
 
-// Serve index.html explicitly on root path, in case static middleware misses it
+// Serve index.html explicitly on root path, if static middleware misses it
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname,"..", "frontend", "index.html"));
 });
@@ -23,7 +23,7 @@ app.get("/events", (req, res) => {
   });
 });
 
-// GET /members - Return members from JSON file
+// GET /members --> Return members from JSON file
 app.get("/members", (req, res) => {
   fs.readFile(path.join(__dirname, "members.json"), "utf8", (err, data) => {
     if (err) return res.status(500).json({ error: "Unable to read members." });
@@ -31,7 +31,7 @@ app.get("/members", (req, res) => {
   });
 });
 
-// POST /contact - Save contact form submissions
+// POST /contact --> Save contact form submissions
 app.post("/contact", (req, res) => {
   const { name, email, message } = req.body;
   if (!name || !email || !message) {

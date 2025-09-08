@@ -83,10 +83,10 @@ nav {
 }
 
 .center-logo {
-  width: 150px;
+  width: 500px;
   margin: 20px auto;
   display: block;
-  border-radius: 50%;
+  border-radius: 0%;
 }
 
 section {
